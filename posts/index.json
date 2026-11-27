@@ -1,6 +1,12 @@
 {
   "posts": [
     {
+      "slug": "sendai",
+      "title": "HTB Sendai WriteUp",
+      "date": "2026-11-27",
+      "summary": "From an anonymous SMB session to Domain Admin on the Sendai machine: a readable company share, RID brute-forcing, an expired-password reset, a BloodHound chain into a gMSA account, plaintext creds in a service ImagePath, and AD CS ESC4 abused to forge an Administrator certificate."
+    },
+    {
       "slug": "cascade",
       "title": "HTB Cascade WriteUp",
       "date": "2026-11-27",
