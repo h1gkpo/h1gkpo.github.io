@@ -1,0 +1,10 @@
+{
+  "posts": [
+    {
+      "slug": "cascade",
+      "title": "HTB Cascade WriteUp",
+      "date": "2026-11-27",
+      "summary": "From an anonymous LDAP read to Domain Admin on the Cascade machine: SMB shares, a DES-encrypted VNC password, reversing a .NET auditing binary, and an old password left on a deleted AD account."
+    }
+  ]
+}

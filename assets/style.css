@@ -1,0 +1,207 @@
+:root {
+  --bg:            #17181c;   /* page background */
+  --bg-code:       #1e2026;   /* code blocks */
+  --bg-inline:     #262933;   /* inline code */
+  --text:          #d4d8df;   /* body text */
+  --text-dim:      #9aa0ab;   /* meta, footer, notes */
+  --maroon:        #e6a09e;   /* headings (soft coral) */
+  --link:          #83abff;   /* links, TOC */
+  --link-visited:  #bCa6e6;
+  --link-hover:    #a9c7ff;
+  --abstract:      #aab6df;   /* blockquote / tags / placeholder */
+  --code-fg:       #d9bd84;   /* inline code / attack-path tokens (amber) */
+  --banner-bg:     #22242b;   /* placeholders */
+  --banner-border: #39414f;
+  --banner-link-bg:#262933;
+  --banner-hover:  #30343f;
+  --logo:          #8fb3ff;
+  --rule:          #3b4252;   /* footer / separators */
+  --rule-light:    #353d4a;   /* abstract boxes */
+  --table-border:  #39414f;
+  --mono: "Courier New", Courier, monospace;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+html, body { border: 0; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.29;
+}
+
+a         { color: var(--link); }
+a:visited { color: var(--link-visited); }
+a:hover   { color: var(--link-hover); }
+
+/*  ---- Layout: left TOC rail; document in the right column ---- */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5em;
+  padding: 1em;
+  max-width: 76em;
+}
+.toc  {
+  flex: 0 0 14em;
+  width: 14em;
+  position: sticky;
+  top: 1em;
+  align-self: flex-start;
+  max-height: calc(100vh - 2em);
+  overflow-y: auto;
+}
+.main { flex: 1 1 auto; min-width: 0; max-width: 76em  ; }
+.doc  { min-width: 0; }
+
+/*  ---- Table of contents column ---- */
+.toc h2 {
+  color: var(--maroon);
+  font-size: 1.14em;
+  font-weight: normal;
+  margin: 0 0 0.5em;
+}
+.toc ul { list-style: none; margin: 0 0 1.5em; padding: 0; }
+.toc li { margin: 0.3em 0; line-height: 1.3; padding-left: 1em; text-indent: -1em; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc .sub { padding-left: 2em; text-indent: -1em; }   /* nested h3 entries */
+.toc .current { font-weight: bold; }
+.toc .toc-note { color: var(--text-dim); font-size: 0.86em; font-style: italic; }
+
+/*  ---- Document headings ---- */
+.doc h1, .doc h2, .doc h3, .doc h4, .doc h5, .doc h6 {
+  color: var(--maroon);
+  font-weight: normal;
+  line-height: 1.2;
+}
+.doc h1 { font-size: 2em;    margin: 0 0 0.5em; }
+.doc h2 { font-size: 1.5em;  margin: 1.6em 0 0.5em; }
+.doc h3 { font-size: 1.29em; margin: 1.4em 0 0.4em; }
+.doc h4 { font-size: 1.14em; margin: 1.2em 0 0.3em; }
+
+.doc p, .doc li { max-width: 76em; }
+.doc p  { margin: 0.8em 0; }
+.doc ul, .doc ol { padding-left: 2em; max-width: 76em; }
+.doc li { margin: 0.25em 0; }
+.doc hr { border: 0; border-top: 1px solid var(--rule-light); margin: 2em 0; max-width: 76em; }
+
+/*  heading anchor marker  */
+.doc .anchor {
+  color: var(--banner-border);
+  text-decoration: none;
+  font-size: 0.7em;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  visibility: hidden;
+}
+.doc h2:hover .anchor, .doc h3:hover .anchor, .doc h4:hover .anchor { visibility: visible; }
+
+/*  ---- Abstract-style blockquote (the intro box) ---- */
+.doc blockquote {
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+  color: var(--abstract);
+  font-style: italic;
+  margin: 1em 0;
+  padding: 0.8em 2em;
+  max-width: 34em;
+}
+.doc blockquote p { margin: 0.3em 0; max-width: none; }
+
+/*  ---- Code ---- */
+.doc :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  color: var(--code-fg);
+  background: var(--bg-inline);
+  padding: 0 0.2em;
+}
+.doc pre {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.3;
+  background: var(--bg-code);
+  border: 1px solid var(--table-border);
+  padding: 0.7em 0.9em;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.doc pre code { font-family: var(--mono); background: none; padding: 0; color: inherit; }
+
+.copy-btn {
+  position: absolute;
+  top: 0.25em;
+  right: 0.25em;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--link);
+  background: var(--banner-link-bg);
+  border: 1px solid var(--banner-border);
+  padding: 0.1em 0.5em;
+  cursor: pointer;
+  visibility: hidden;
+}
+.doc pre:hover .copy-btn { visibility: visible; }
+.copy-btn:hover { background: var(--banner-hover); color: var(--link-hover); }
+.copy-btn.copied { color: var(--maroon); }
+
+/*  ---- Images + missing-screenshot placeholder ---- */
+.doc img { max-width: 100%; border: 1px solid var(--table-border); margin: 1em 0; }
+.img-missing {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--abstract);
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  padding: 0.6em 0.9em;
+  margin: 1em 0;
+  max-width: 40em;
+}
+
+/*  ---- Tables (house style: thick outer, thin inner, lavender) ---- */
+.doc table { border-collapse: collapse; border: 2px solid var(--table-border); margin: 1em 0; }
+.doc th, .doc td { border: 1px solid var(--table-border); padding: 0.4em 0.8em; text-align: left; }
+.doc th { border-bottom-width: 2px; }
+
+/*  ---- Post list on the home page ---- */
+.postlist { list-style: none; margin: 0; padding: 0; }
+.postlist li { margin: 0 0 1.5em; max-width: 42em; }
+.postlist .title { font-size: 1.29em; }
+.postlist .title a { text-decoration: none; }
+.postlist .title a:hover { text-decoration: underline; }
+.postlist .summary { margin: 0.3em 0; }
+.postlist .meta { font-size: 0.86em; color: var(--text-dim); }
+.tag { font-family: var(--mono); font-size: 0.85em; color: var(--abstract); }
+.tag::before { content: "["; }
+.tag::after { content: "]"; }
+
+/*  ---- Footer ---- */
+.sitefooter {
+  border-top: 1px solid var(--rule);
+  margin: 2em 0 1em;
+  padding-top: 0.8em;
+  font-size: 0.86em;
+  color: var(--text-dim);
+}
+.sitefooter a { color: var(--text-dim); }
+
+.loading { color: var(--text-dim); font-style: italic; }
+.article-meta { font-size: 0.86em; color: var(--text-dim); margin: 0 0 1em; }
+
+/*  ---- Small screens: stack the TOC above the document ---- */
+@media (max-width: 760px) {
+  .layout { flex-direction: column; gap: 1em; }
+  .toc {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    flex-basis: auto;
+    width: auto;
+    border-bottom: 1px solid var(--rule-light);
+    padding-bottom: 0.5em;
+  }
+}

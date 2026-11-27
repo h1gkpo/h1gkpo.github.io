@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>h1gkpo</title>
+  <meta name="description" content="write ups">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li class="current"><a href="index.html">Writeups</a></li>
+      </ul>
+    </nav>
+
+    <div class="main">
+      <main class="doc">
+        <h1>Writeups</h1>
+        <div id="posts"><p class="loading">Loading&hellip;</p></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+  <script src="assets/app.js"></script>
+  <script>renderHome("posts");</script>
+</body>
+</html>
