@@ -1,4 +1,4 @@
-# HTB Cascade — Walkthrough
+# HTB Cascade — WriteUp
 
 > **Difficulty:** Medium · **OS:** Windows 
 

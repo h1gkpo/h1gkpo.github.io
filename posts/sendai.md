@@ -196,7 +196,7 @@ Info: Connection successful
 
 ```bash
 *Evil-WinRM* PS C:\Users\mgtsvc$\Documents> type C:\user.txt
-fff335936142d21a6fa44123b897cd3e
+fff33593**********
 ```
 
 ## Lateral movement: creds in a service ImagePath
@@ -303,5 +303,5 @@ Evil-WinRM shell v4.1
 Info: Establishing connection to remote endpoint
 Info: Connection successful
 *Evil-WinRM* PS C:\Users\Clifford.Davey\Documents> type C:\Users\Administrator\Desktop\root.txt
-1bc134a7b4ae19fcc072082026d991cf
+1bc134a7**********
 ```
